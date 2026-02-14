@@ -1,0 +1,33 @@
+function checkDuplicates() {
+  const input = document.getElementById("listInput").value.trim();
+  const lines = input.split("\n").map(line => line.trim()).filter(line => line);
+
+  const nameMap = {};
+
+  lines.forEach((line, index) => {
+    const parts = line.split("➤");
+    const name = parts.length > 1 ? parts[1].trim() : line;
+
+    if (!nameMap[name]) {
+      nameMap[name] = { count: 0, positions: [] };
+    }
+    nameMap[name].count++;
+    nameMap[name].positions.push(index + 1);
+  });
+
+  const resultDiv = document.getElementById("result");
+  resultDiv.innerHTML = "";
+
+  for (const [name, data] of Object.entries(nameMap)) {
+    if (data.count > 1) { // শুধু ডুপ্লিকেট দেখাবে
+      const block = document.createElement("div");
+      block.className = "name-block";
+      block.innerHTML = `
+        <strong>নাম:</strong> ${name} <br>
+        <strong>কতবার এসেছে:</strong> ${data.count} <br>
+        <strong>পজিশন:</strong> ${data.positions.join(", ")}
+      `;
+      resultDiv.appendChild(block);
+    }
+  }
+}
